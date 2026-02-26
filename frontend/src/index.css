@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 97%;
+    --foreground: 230 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+
+    --primary: 240 55% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 10% 93%;
+    --muted-foreground: 230 12% 46%;
+
+    --accent: 30 95% 55%;
+    --accent-foreground: 230 25% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 89%;
+    --input: 240 15% 89%;
+    --ring: 280 60% 50%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 240 55% 22%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 280 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 45% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 45% 30%;
+    --sidebar-ring: 280 60% 55%;
+
+    /* Custom finance tokens */
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 95% 55%;
+    --warning-foreground: 230 25% 12%;
+    --info: 200 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* Brand colors from logo */
+    --brand-blue: 210 85% 55%;
+    --brand-purple: 270 65% 50%;
+    --brand-pink: 330 75% 55%;
+    --brand-orange: 25 95% 55%;
+    --brand-green: 145 65% 45%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(240 55% 28%), hsl(280 60% 40%), hsl(330 75% 50%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(240 10% 97%));
+    --gradient-accent: linear-gradient(135deg, hsl(280 60% 50%), hsl(330 75% 55%));
+    --gradient-brand: linear-gradient(135deg, hsl(210 85% 55%), hsl(270 65% 50%), hsl(330 75% 55%), hsl(25 95% 55%), hsl(145 65% 45%));
+    --shadow-card: 0 1px 3px hsl(240 30% 12% / 0.06), 0 4px 12px hsl(240 30% 12% / 0.04);
+    --shadow-elevated: 0 4px 16px hsl(240 30% 12% / 0.08), 0 12px 32px hsl(240 30% 12% / 0.06);
+  }
+
+  .dark {
+    --background: 240 20% 8%;
+    --foreground: 240 10% 95%;
+    --card: 240 18% 12%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 18% 12%;
+    --popover-foreground: 240 10% 95%;
+    --primary: 280 60% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 18% 16%;
+    --muted-foreground: 230 15% 55%;
+    --accent: 30 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 18% 20%;
+    --input: 240 18% 20%;
+    --ring: 280 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .finance-card {
+    @apply bg-card rounded-lg border border-border;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .finance-card:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-1px);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .brand-gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: hsl(var(--success) / 0.12);
+    color: hsl(var(--success));
+  }
+  .badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: hsl(var(--warning) / 0.12);
+    color: hsl(var(--warning));
+  }
+  .badge-info {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: hsl(var(--info) / 0.12);
+    color: hsl(var(--info));
+  }
+  .badge-secondary {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: hsl(var(--secondary) / 0.12);
+    color: hsl(var(--secondary));
+  }
+  .badge-destructive {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: hsl(var(--destructive) / 0.12);
+    color: hsl(var(--destructive));
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+
+  .ticker-scroll {
+    animation: ticker 30s linear infinite;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
